@@ -7,37 +7,160 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <h1>Contact</h1>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi fringilla tellus a orci volutpat, eget luctus odio tristique.</p>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html" class="selected" aria-current="page">Contact</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="intro">
-      <h2>Get in Touch</h2>
-      <p>Ut porttitor, dolor non blandit tempor, velit dui pharetra risus, nec venenatis metus lectus sit amet lacus. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+<header class="site-header">
+  <h1>Contact</h1>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html" class="selected" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>Get in Touch</h2>
+    <p>If you have any questions about my education, experience,
+      or projects, feel free to contact me using the form below.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel full-width">
+      <h2>Contact Form</h2>
+      <p>All fields are required.</p>
+
+      <form class="contact-form" id="contact-form"
+            action="https://wp.zybooks.com/form-viewer.php"
+            method="post" novalidate>
+
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname"
+               minlength="5" maxlength="50" required>
+        <span class="error" id="fullname-error"></span>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email"
+               pattern="[^@]+@(gmail\.com|students\.ccsnh\.edu|ccsnh\.edu)"
+               placeholder="example@gmail.com" required>
+        <span class="error" id="email-error"></span>
+
+        <label for="telephone">Telephone Number</label>
+        <input type="tel" id="telephone" name="telephone"
+               pattern="\([0-9]{3}\) [0-9]{3}-[0-9]{4}"
+               placeholder="(603) 123-4567" required>
+        <span class="error" id="telephone-error"></span>
+
+        <label for="birthday">Birthday</label>
+        <input type="date" id="birthday" name="birthday" required>
+        <span class="error" id="birthday-error"></span>
+
+        <label for="message">Comment or Question</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+        <span class="error" id="message-error"></span>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <span class="error" id="password-error"></span>
+
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password"
+               name="confirm-password" required>
+        <span class="error" id="confirm-password-error"></span>
+
+        <button type="submit">Submit</button>
+
+      </form>
     </section>
+  </div>
+</main>
 
-    <div class="grid">
-      <section class="panel">
-        <h3>General Inquiries</h3>
-        <p>Cras aliquam urna non mauris hendrerit, at hendrerit felis elementum. Morbi luctus neque sed neque interdum pretium.</p>
-      </section>
-      <section class="panel">
-        <h3>Collaborations</h3>
-        <p>Sed blandit mi quis sapien bibendum, sed pulvinar orci dignissim. Pellentesque volutpat nibh vel orci dignissim ullamcorper.</p>
-      </section>
-    </div>
-  </main>
+<footer class="site-footer">
+  <p>&copy; 2026 Shea McCartney</p>
+</footer>
 
-  <footer class="site-footer">
-    <p>&copy2026 Shea McCartney</p>
-  </footer>
+<script>
+  const form = document.getElementById("contact-form");
+
+  form.addEventListener("submit", function(event) {
+
+    const fullname = document.getElementById("fullname");
+    const email = document.getElementById("email");
+    const telephone = document.getElementById("telephone");
+    const birthday = document.getElementById("birthday");
+    const message = document.getElementById("message");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+
+
+    if (!fullname.checkValidity()) {
+      document.getElementById("fullname-error").textContent =
+              "Full name must be between 5 and 50 characters.";
+      event.preventDefault();
+    } else {
+      document.getElementById("fullname-error").textContent = "";
+    }
+
+
+    if (!email.checkValidity()) {
+      document.getElementById("email-error").textContent =
+              "Email must use gmail.com, students.ccsnh.edu, or ccsnh.edu.";
+      event.preventDefault();
+    } else {
+      document.getElementById("email-error").textContent = "";
+    }
+
+
+    if (!telephone.checkValidity()) {
+      document.getElementById("telephone-error").textContent =
+              "Telephone number must use the format (603) 123-4567.";
+      event.preventDefault();
+    } else {
+      document.getElementById("telephone-error").textContent = "";
+    }
+
+
+    if (!birthday.checkValidity()) {
+      document.getElementById("birthday-error").textContent =
+              "Please enter your birthday.";
+      event.preventDefault();
+    } else {
+      document.getElementById("birthday-error").textContent = "";
+    }
+
+
+    if (message.value.trim() === "") {
+      document.getElementById("message-error").textContent =
+              "Please enter a message.";
+      event.preventDefault();
+    } else {
+      document.getElementById("message-error").textContent = "";
+    }
+
+
+    if (password.value === "") {
+      document.getElementById("password-error").textContent =
+              "Please enter a password.";
+      event.preventDefault();
+    } else {
+      document.getElementById("password-error").textContent = "";
+    }
+
+
+    if (confirmPassword.value === "") {
+      document.getElementById("confirm-password-error").textContent =
+              "Please confirm your password.";
+      event.preventDefault();
+    } else if (password.value !== confirmPassword.value) {
+      document.getElementById("confirm-password-error").textContent =
+              "Passwords must match.";
+      event.preventDefault();
+    } else {
+      document.getElementById("confirm-password-error").textContent = "";
+    }
+
+  });
+</script>
+
 </body>
 </html>
